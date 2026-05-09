@@ -1,15 +1,21 @@
-import { useState, useCallback } from 'react';
-import type { Product } from './types';
-import { generateId } from './utils';
 import { productSuggestions } from './data/products';
 import { useAutocomplete } from './hooks/useAutocomplete';
+import { useProducts } from './hooks/useProducts';
 import { ProductInput } from './components/ProductInput';
 import { ProductList } from './components/ProductList';
 import { ClearButton } from './components/ClearButton';
 import './App.css';
 
 function App() {
-  const [products, setProducts] = useState<Product[]>([]);
+  const {
+    products,
+    loading,
+    isOffline,
+    addProduct,
+    toggleProduct,
+    deleteProduct,
+    clearPurchased,
+  } = useProducts();
 
   const {
     query,
@@ -23,32 +29,27 @@ function App() {
     handleKeyDown,
   } = useAutocomplete({ suggestions: productSuggestions });
 
-  const addProduct = useCallback((name: string) => {
-    const newProduct: Product = {
-      id: generateId(),
-      name,
-      purchased: false,
-    };
-    setProducts((prev) => [newProduct, ...prev]);
-  }, []);
+  const handleSubmit = async (name: string) => {
+    await addProduct(name);
+    setQuery('');
+  };
 
-  const toggleProduct = useCallback((id: string) => {
-    setProducts((prev) =>
-      prev.map((product) =>
-        product.id === id ? { ...product, purchased: !product.purchased } : product
-      )
-    );
-  }, []);
+  const handleToggle = async (id: string) => {
+    const product = products.find((p) => p.id === id);
+    if (product) {
+      await toggleProduct(id, !product.purchased);
+    }
+  };
 
-  const deleteProduct = useCallback((id: string) => {
-    setProducts((prev) => prev.filter((product) => product.id !== id));
-  }, []);
+  const handleDelete = async (id: string) => {
+    await deleteProduct(id);
+  };
 
-  const clearPurchased = useCallback(() => {
-    setProducts((prev) => prev.filter((product) => !product.purchased));
-  }, []);
+  const handleClearPurchased = async () => {
+    await clearPurchased();
+  };
 
-  const hasPurchasedItems = products.some((product) => product.purchased);
+  const hasPurchasedItems = products.some((p) => p.purchased);
   const pendingCount = products.filter((p) => !p.purchased).length;
   const purchasedCount = products.filter((p) => p.purchased).length;
 
@@ -62,13 +63,16 @@ function App() {
             {purchasedCount > 0 && <span>{purchasedCount} comprados</span>}
           </div>
         )}
+        {isOffline && (
+          <span className="offline-badge">Modo local</span>
+        )}
       </header>
 
       <main>
         <ProductInput
           query={query}
           onQueryChange={setQuery}
-          onSubmit={addProduct}
+          onSubmit={handleSubmit}
           isOpen={isOpen}
           suggestions={filteredSuggestions}
           selectedIndex={selectedIndex}
@@ -78,14 +82,20 @@ function App() {
           listRef={listRef}
         />
 
-        <ProductList
-          products={products}
-          onToggle={toggleProduct}
-          onDelete={deleteProduct}
-        />
+        {loading ? (
+          <div className="loading">Cargando...</div>
+        ) : (
+          <>
+            <ProductList
+              products={products}
+              onToggle={handleToggle}
+              onDelete={handleDelete}
+            />
 
-        {hasPurchasedItems && (
-          <ClearButton onClick={clearPurchased} disabled={!hasPurchasedItems} />
+            {hasPurchasedItems && (
+              <ClearButton onClick={handleClearPurchased} />
+            )}
+          </>
         )}
       </main>
     </div>
