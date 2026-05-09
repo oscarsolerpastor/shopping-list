@@ -1,0 +1,66 @@
+import type { Suggestion } from '../types';
+
+export const CATEGORIES = {
+  FRUTAS: 'Frutas',
+  VERDURAS: 'Verduras',
+  LACTEOS: 'Lácteos',
+  BEBIDAS: 'Bebidas',
+  SNACKS: 'Snacks',
+  HOGAR: 'Hogar',
+} as const;
+
+export const productSuggestions: Suggestion[] = [
+  { name: 'Manzana', category: CATEGORIES.FRUTAS },
+  { name: 'Plátano', category: CATEGORIES.FRUTAS },
+  { name: 'Naranja', category: CATEGORIES.FRUTAS },
+  { name: 'Fresa', category: CATEGORIES.FRUTAS },
+  { name: 'Uvas', category: CATEGORIES.FRUTAS },
+  { name: 'Sandía', category: CATEGORIES.FRUTAS },
+  { name: 'Mango', category: CATEGORIES.FRUTAS },
+  { name: 'Piña', category: CATEGORIES.FRUTAS },
+  { name: 'Melocotón', category: CATEGORIES.FRUTAS },
+  { name: 'Limón', category: CATEGORIES.FRUTAS },
+
+  { name: 'Zanahoria', category: CATEGORIES.VERDURAS },
+  { name: 'Tomate', category: CATEGORIES.VERDURAS },
+  { name: 'Lechuga', category: CATEGORIES.VERDURAS },
+  { name: 'Brócoli', category: CATEGORIES.VERDURAS },
+  { name: 'Espinacas', category: CATEGORIES.VERDURAS },
+  { name: 'Patata', category: CATEGORIES.VERDURAS },
+  { name: 'Cebolla', category: CATEGORIES.VERDURAS },
+  { name: 'Ajo', category: CATEGORIES.VERDURAS },
+  { name: 'Pepino', category: CATEGORIES.VERDURAS },
+  { name: 'Pimiento', category: CATEGORIES.VERDURAS },
+
+  { name: 'Leche', category: CATEGORIES.LACTEOS },
+  { name: 'Queso', category: CATEGORIES.LACTEOS },
+  { name: 'Yogur', category: CATEGORIES.LACTEOS },
+  { name: 'Mantequilla', category: CATEGORIES.LACTEOS },
+  { name: 'Huevos', category: CATEGORIES.LACTEOS },
+  { name: 'Nata', category: CATEGORIES.LACTEOS },
+  { name: 'Helado', category: CATEGORIES.LACTEOS },
+
+  { name: 'Agua', category: CATEGORIES.BEBIDAS },
+  { name: 'Zumo', category: CATEGORIES.BEBIDAS },
+  { name: 'Café', category: CATEGORIES.BEBIDAS },
+  { name: 'Té', category: CATEGORIES.BEBIDAS },
+  { name: 'Refresco', category: CATEGORIES.BEBIDAS },
+  { name: 'Cerveza', category: CATEGORIES.BEBIDAS },
+  { name: 'Vino', category: CATEGORIES.BEBIDAS },
+
+  { name: 'Patatas fritas', category: CATEGORIES.SNACKS },
+  { name: 'Galletas', category: CATEGORIES.SNACKS },
+  { name: 'Chocolate', category: CATEGORIES.SNACKS },
+  { name: 'Frutos secos', category: CATEGORIES.SNACKS },
+  { name: 'Caramelos', category: CATEGORIES.SNACKS },
+  { name: 'Palomitas', category: CATEGORIES.SNACKS },
+  { name: 'Crackers', category: CATEGORIES.SNACKS },
+
+  { name: 'Papel de cocina', category: CATEGORIES.HOGAR },
+  { name: 'Papel higiénico', category: CATEGORIES.HOGAR },
+  { name: 'Lavavajillas', category: CATEGORIES.HOGAR },
+  { name: 'Detergente', category: CATEGORIES.HOGAR },
+  { name: 'Bolsas de basura', category: CATEGORIES.HOGAR },
+  { name: 'Esponjas', category: CATEGORIES.HOGAR },
+  { name: 'Limpiador', category: CATEGORIES.HOGAR },
+];
