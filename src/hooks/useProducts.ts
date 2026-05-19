@@ -14,15 +14,14 @@ function mapRowToProduct(row: ProductRow): Product {
 
 export function useProducts() {
   const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!isConfigured);
   const [error, setError] = useState<string | null>(null);
-  const [isOffline] = useState(!isConfigured);
+  const isOffline = !isConfigured;
 
   useEffect(() => {
-    if (!isConfigured) {
-      setLoading(false);
-      return;
-    }
+    if (!isConfigured) return;
+
+    let mounted = true;
 
     async function fetchProducts() {
       try {
@@ -32,12 +31,15 @@ export function useProducts() {
           .order('created_at', { ascending: false });
 
         if (error) throw error;
-
-        setProducts(data?.map(mapRowToProduct) || []);
+        if (mounted) {
+          setProducts(data?.map(mapRowToProduct) ?? []);
+          setLoading(false);
+        }
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Error loading products');
-      } finally {
-        setLoading(false);
+        if (mounted) {
+          setError(err instanceof Error ? err.message : 'Error loading products');
+          setLoading(false);
+        }
       }
     }
 
@@ -49,6 +51,7 @@ export function useProducts() {
         'postgres_changes',
         { event: '*', schema: 'public', table: 'products' },
         (payload) => {
+          if (!mounted) return;
           const { eventType, new: newRow, old: oldRow } = payload;
 
           if (eventType === 'INSERT' && newRow) {
@@ -67,20 +70,19 @@ export function useProducts() {
       .subscribe();
 
     return () => {
+      mounted = false;
       supabase.removeChannel(channel);
     };
   }, []);
 
   const addProduct = useCallback(async (name: string) => {
     if (!isConfigured) return;
-
     const { error } = await supabase.from('products').insert({ name });
     if (error) throw error;
   }, []);
 
   const toggleProduct = useCallback(async (id: string, purchased: boolean) => {
     if (!isConfigured) return;
-
     const { error } = await supabase
       .from('products')
       .update({ purchased })
@@ -90,14 +92,12 @@ export function useProducts() {
 
   const deleteProduct = useCallback(async (id: string) => {
     if (!isConfigured) return;
-
     const { error } = await supabase.from('products').delete().eq('id', id);
     if (error) throw error;
   }, []);
 
   const clearPurchased = useCallback(async () => {
     if (!isConfigured) return;
-
     const { error } = await supabase
       .from('products')
       .delete()

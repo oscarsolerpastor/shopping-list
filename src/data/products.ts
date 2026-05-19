@@ -10,10 +10,10 @@ export const CATEGORIES = {
 } as const;
 
 export const productSuggestions: Suggestion[] = [
-  { name: 'Manzana', category: CATEGORIES.FRUTAS },
-  { name: 'Plátano', category: CATEGORIES.FRUTAS },
-  { name: 'Naranja', category: CATEGORIES.FRUTAS },
-  { name: 'Fresa', category: CATEGORIES.FRUTAS },
+  { name: 'Manzanas', category: CATEGORIES.FRUTAS },
+  { name: 'Plátanos', category: CATEGORIES.FRUTAS },
+  { name: 'Naranjas', category: CATEGORIES.FRUTAS },
+  { name: 'Fresas', category: CATEGORIES.FRUTAS },
   { name: 'Uvas', category: CATEGORIES.FRUTAS },
   { name: 'Sandía', category: CATEGORIES.FRUTAS },
   { name: 'Mango', category: CATEGORIES.FRUTAS },
@@ -57,10 +57,15 @@ export const productSuggestions: Suggestion[] = [
   { name: 'Crackers', category: CATEGORIES.SNACKS },
 
   { name: 'Papel de cocina', category: CATEGORIES.HOGAR },
+  { name: 'Papel film transparente', category: CATEGORIES.HOGAR },
+  { name: 'Papel de aluminio', category: CATEGORIES.HOGAR },
+  { name: 'Servilletas', category: CATEGORIES.HOGAR },
   { name: 'Papel higiénico', category: CATEGORIES.HOGAR },
   { name: 'Lavavajillas', category: CATEGORIES.HOGAR },
   { name: 'Detergente', category: CATEGORIES.HOGAR },
   { name: 'Bolsas de basura', category: CATEGORIES.HOGAR },
   { name: 'Esponjas', category: CATEGORIES.HOGAR },
+  { name: 'Estropajo', category: CATEGORIES.HOGAR },
+  { name: 'Limpiacristales', category: CATEGORIES.HOGAR },
   { name: 'Limpiador', category: CATEGORIES.HOGAR },
 ];

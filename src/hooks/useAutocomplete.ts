@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
 import type { Suggestion } from '../types';
 import { filterSuggestions } from '../utils';
 
@@ -9,17 +9,20 @@ interface UseAutocompleteOptions {
 export function useAutocomplete({ suggestions }: UseAutocompleteOptions) {
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
-  const [filteredSuggestions, setFilteredSuggestions] = useState<Suggestion[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+
+  const filteredSuggestions = useMemo(
+    () => (query.length > 0 ? filterSuggestions(suggestions, query) : []),
+    [suggestions, query]
+  );
 
   const updateSuggestions = useCallback(
     (value: string) => {
       setQuery(value);
       const filtered = filterSuggestions(suggestions, value);
-      setFilteredSuggestions(filtered);
-      setIsOpen(filtered.length > 0);
+      setIsOpen(filtered.length > 0 && value.length > 0);
       setSelectedIndex(-1);
     },
     [suggestions]
@@ -28,7 +31,6 @@ export function useAutocomplete({ suggestions }: UseAutocompleteOptions) {
   const selectSuggestion = useCallback((suggestion: string) => {
     setQuery(suggestion);
     setIsOpen(false);
-    setFilteredSuggestions([]);
     setSelectedIndex(-1);
     inputRef.current?.focus();
   }, []);
@@ -63,11 +65,6 @@ export function useAutocomplete({ suggestions }: UseAutocompleteOptions) {
     [isOpen, filteredSuggestions, selectedIndex, selectSuggestion]
   );
 
-  const closeSuggestions = useCallback(() => {
-    setIsOpen(false);
-    setSelectedIndex(-1);
-  }, []);
-
   useEffect(() => {
     if (selectedIndex >= 0 && listRef.current) {
       const item = listRef.current.children[selectedIndex] as HTMLElement;
@@ -85,6 +82,5 @@ export function useAutocomplete({ suggestions }: UseAutocompleteOptions) {
     listRef,
     selectSuggestion,
     handleKeyDown,
-    closeSuggestions,
   };
 }

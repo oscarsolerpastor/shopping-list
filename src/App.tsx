@@ -37,7 +37,7 @@ function App() {
   const handleToggle = async (id: string) => {
     const product = products.find((p) => p.id === id);
     if (product) {
-      await toggleProduct(id, !product.purchased);
+      await toggleProduct(product.id, !product.purchased);
     }
   };
 
@@ -58,17 +58,19 @@ function App() {
       <header className="header">
         <h1>Lista de la compra</h1>
         {products.length > 0 && (
-          <div className="counts">
+          <div className="counts" aria-live="polite">
             <span>{pendingCount} por comprar</span>
             {purchasedCount > 0 && <span>{purchasedCount} comprados</span>}
           </div>
         )}
         {isOffline && (
-          <span className="offline-badge">Modo local</span>
+          <span className="offline-badge" role="status">
+            Modo local
+          </span>
         )}
       </header>
 
-      <main>
+      <main id="main-content">
         <ProductInput
           query={query}
           onQueryChange={setQuery}
@@ -83,7 +85,9 @@ function App() {
         />
 
         {loading ? (
-          <div className="loading">Cargando...</div>
+          <div className="loading" role="status" aria-label="Cargando productos">
+            Cargando...
+          </div>
         ) : (
           <>
             <ProductList
@@ -92,9 +96,7 @@ function App() {
               onDelete={handleDelete}
             />
 
-            {hasPurchasedItems && (
-              <ClearButton onClick={handleClearPurchased} />
-            )}
+            {hasPurchasedItems && <ClearButton onClick={handleClearPurchased} />}
           </>
         )}
       </main>

@@ -1,7 +1,7 @@
 {
   "name": "Lista de la compra",
   "short_name": "Lista compra",
-  "description": "Tu lista de la compra del supermercado",
+  "description": "Gestiona tu lista de la compra del supermercado de forma rápida y sencilla.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f9fafb",

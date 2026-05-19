@@ -35,7 +35,7 @@ export function ProductInput({
   };
 
   return (
-    <form className="product-input" onSubmit={handleSubmit}>
+    <form className="product-input" onSubmit={handleSubmit} role="search">
       <div className="input-wrapper">
         <input
           ref={inputRef}
@@ -51,6 +51,9 @@ export function ProductInput({
             selectedIndex >= 0 ? `suggestion-${selectedIndex}` : undefined
           }
           autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
         />
         <button type="submit" aria-label="Añadir producto">
           <svg
@@ -60,9 +63,10 @@ export function ProductInput({
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
           >
             <line x1="12" y1="5" x2="12" y2="19" />
             <line x1="5" y1="12" x2="19" y2="12" />
@@ -76,6 +80,7 @@ export function ProductInput({
           id="suggestions-list"
           className="suggestions-list"
           role="listbox"
+          aria-label="Sugerencias de productos"
         >
           {suggestions.map((suggestion, index) => (
             <li
@@ -85,10 +90,6 @@ export function ProductInput({
               aria-selected={selectedIndex === index}
               className={`suggestion-item ${selectedIndex === index ? 'selected' : ''}`}
               onClick={() => onSelectSuggestion(suggestion.name)}
-              onMouseEnter={() => {
-                const input = inputRef.current;
-                if (input) input.setAttribute('data-selected-index', String(index));
-              }}
             >
               <span className="suggestion-name">{suggestion.name}</span>
               <span className="suggestion-category">{suggestion.category}</span>
